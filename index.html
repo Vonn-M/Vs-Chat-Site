@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="VChatLogo.ico">
+    <title>Vonn's Chat - A Chatting Site Made By VonnM</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+</head>
+<body>
+
+    <h1 class="h1-padding">Welcome to Vonn's Chat</h1>
+
+
+<div id="authContainer">
+    
+    <div id="authFormsContainer"> 
+        
+        <div id="loginBox" class="auth-box">
+            <h2>Log In</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" id="signInButton">Log In</button>
+                <p id="loginMessage" class="auth-message"></p>
+            </form>
+        </div>
+
+        <div id="signUpBox" class="auth-box">
+            <h2>Sign Up</h2>
+            <form id="signUpForm">
+                <input type="email" id="signUpEmail" placeholder="Email" required>
+                <input type="text" id="authDisplayName" placeholder="Display Name (e.g., VonnM)" required>
+                <input type="password" id="signUpPassword" placeholder="Password" required>
+                <button type="submit" id="signUpButtonActual">Sign Up</button>
+                <p id="signUpMessage" class="auth-message"></p>
+            </form>
+        </div>
+
+    </div>
+    
+    <div id="guestLoginArea">
+        <button id="switchToGuestModeButton">Chat as Guest</button>
+    </div>
+</div>
+
+    <div id="guestModeForm" style="display: none;">
+        <h2>Chat as Guest</h2>
+        <input type="text" id="guestUsernameInput" placeholder="Enter Your Username" required>
+        <button id="startGuestSessionButton">Start Chatting</button>
+        <button id="switchToAuthModeButton">Use Email Login</button>
+    </div>
+
+    <div id="chatContainer" style="display: none;">
+        <div id="userStatus">
+            Status: <span id="userStatusText"></span>
+            <button id="endSessionButton">End Session</button>
+        </div>
+        
+        <div class="chat-container"> 
+            <div id="messages">
+                <div>
+            <p>
+                [12:0:0 AM]
+                <strong>ModVonn</strong>
+                <span><font size="5"><b>Hello! And Welcome to my Chatting site!</b></font></span>
+                📌<font color="silver" size="1">Pinned</font>
+            </p>
+        </div>
+                </div>
+            
+            <form id="messageForm">
+                <input type="text" id="username" placeholder="Your Name" required> 
+                <input type="text" id="messageInput" placeholder="Type your message..." required>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+        </div>
+
+    <script>
+    const firebaseConfig = {
+    apiKey: "AIzaSyDqK-m6dKQNaFmUSqdpkXksipk34ybZ4yc",
+    authDomain: "vschattingsite-c5876.firebaseapp.com",
+    projectId: "vschattingsite-c5876",
+    storageBucket: "vschattingsite-c5876.firebasestorage.app",
+    messagingSenderId: "943312754412",
+    appId: "1:943312754412:web:f86f5db8f7a7936ed677c9",
+    measurementId: "G-9RNFDD6MMT"
+    };
+    firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="auth.js"></script>
+    <script src="chat.js"></script>
+    </body>
+</html>
